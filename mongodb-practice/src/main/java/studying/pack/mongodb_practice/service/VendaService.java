@@ -29,8 +29,8 @@ public class VendaService {
     }
 
     public Slice<Venda> findByStatus(String status, Pageable pageable) {
-//        return vendaRepository.findByStatus(status, pageable);
-        return vendaTemplate.findByStatus(status, pageable);
+        return vendaRepository.findByStatus(status, pageable);
+//        return vendaTemplate.findByStatus(status, pageable);
     }
 
     public List<Venda> findByCustomParameters(String status, Double valor) {
@@ -38,10 +38,11 @@ public class VendaService {
         return vendaTemplate.searchCustomSales(status, valor);
     }
 
-    public List<Venda> findByPriceRange(Double min, Double max) {
-        Sort sort = Sort.by(Sort.Direction.DESC, "valor");
+    public Page<Venda> findByPriceRange(Double min, Double max, Pageable pageable) {
         //Essa propriedade é o campo da query
-        return vendaRepository.findByPriceRange(min, max, sort);
+//        Sort sort = Sort.by(Sort.Direction.DESC,  "criadoEm");
+//        return vendaRepository.findByPriceRange(min, max, sort);
+        return vendaTemplate.findByPriceRange(min, max, pageable);
     }
 
 }

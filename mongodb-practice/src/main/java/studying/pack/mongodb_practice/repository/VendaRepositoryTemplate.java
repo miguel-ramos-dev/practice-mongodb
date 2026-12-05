@@ -61,4 +61,22 @@ public class VendaRepositoryTemplate {
         return mongoTemplate.find(query, Venda.class);
     }
 
+    public Page<Venda> findByPriceRange(Double min, Double max, Pageable pageable) {
+        Criteria criteria = Criteria.where("valor").gt(min).lt(max);
+
+        Query query = new Query(criteria);
+        if(pageable.getSort().isUnsorted()) {
+            query.with(Sort.by(Sort.Direction.DESC, "criadoEm"));
+        }
+        query.with(pageable);
+
+        List<Venda> vendas = mongoTemplate.find(query, Venda.class);
+
+        return PageableExecutionUtils.getPage(
+                vendas,
+                pageable,
+                () -> mongoTemplate.count(Query.of(query).limit(-1).skip(-1), Venda.class)
+        );
+    }
+
 }
