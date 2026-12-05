@@ -6,6 +6,7 @@ import org.springframework.data.domain.Slice;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import studying.pack.mongodb_practice.domain.Venda;
+
 import studying.pack.mongodb_practice.repository.VendaRepository;
 
 import java.util.List;
@@ -28,10 +29,14 @@ public class VendaService {
     }
 
     public List<Venda> findByCustomParameters(String status, Double valor) {
-        Sort sort = Sort.by(Sort.Direction.DESC, "criadoEm");
+        return vendaRepository.searchCustomSales(status, valor);
+    }
+
+    public List<Venda> findByPriceRange(Double min, Double max) {
+        Sort sort = Sort.by(Sort.Direction.DESC, "valor");
         //Essa propriedade é o campo da query
 
-        return vendaRepository.searchCustomSales(status, valor, sort);
+        return vendaRepository.findByPriceRange(min, max, sort);
     }
 
 }

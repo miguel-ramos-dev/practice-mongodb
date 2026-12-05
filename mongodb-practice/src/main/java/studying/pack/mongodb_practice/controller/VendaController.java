@@ -48,4 +48,11 @@ public class VendaController {
         );
     }
 
+    @GetMapping("/prices")
+    public ResponseEntity<List<VendaResponseDto>> findByPriceRange(@RequestParam Double min, @RequestParam Double max) {
+        return ResponseEntity.ok(
+                vendaMapper.toResponse(vendaService.findByPriceRange(min, max))
+        );
+    }
+
 }

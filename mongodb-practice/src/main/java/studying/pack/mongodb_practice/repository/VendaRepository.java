@@ -17,8 +17,10 @@ public interface VendaRepository extends MongoRepository<Venda, UUID> {
     Slice<Venda> findByStatus(String status, Pageable pageable);
 
     //Buscando Compras com STATUS X com valores maiores que X ORDENADO por datas mais recentes
-    //@Query(value ="{status: ?0, valor:  { $gt: ?1 }, }", sort = "{ criadoEm: -1 }")
-    @Query(value ="{status: ?0, valor:  { $gt: ?1 }, }")
-    List<Venda> searchCustomSales(String status, Double valor, Sort sort);
+    @Query(value ="{status: ?0, valor:  { $gt: ?1 }, }", sort = "{ criadoEm: -1 }")
+    List<Venda> searchCustomSales(String status, Double valor);
+
+    @Query(value="{valor: { $gt: ?0, $lt: ?1 } }")
+    List<Venda> findByPriceRange(Double min, Double max, Sort sort);
 
 }
