@@ -56,4 +56,10 @@ public class VendaController {
         );
     }
 
+    @PostMapping
+    public ResponseEntity<VendaResponseDto> insert(@RequestBody VendaRequestDto vendaRequest) {
+        Venda venda = vendaMapper.toEntity(vendaRequest);
+        return ResponseEntity.ok(vendaMapper.toResponse(vendaService.insert(venda)));
+    }
+
 }

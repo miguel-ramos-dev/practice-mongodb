@@ -1,5 +1,6 @@
 package studying.pack.mongodb_practice.domain;
 
+import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
@@ -16,6 +17,8 @@ public class Venda {
     private Double valor;
     private String status;
     private Integer visualizacoes;
+
+    @CreatedDate
     private LocalDateTime criadoEm;
 
     public Venda(String id, String cliente, String produto, Double valor, String status, Integer visualizacoes, LocalDateTime criadoEm) {

@@ -50,16 +50,6 @@ public class VendaRepositoryTemplate {
         );
     }
 
-    public List<Venda> searchCustomSales(String status, Double valor) {
-        Criteria criteria = Criteria.where("status").eq(status)
-                .and("valor").gt(valor);
-
-        Query query = new Query(criteria)
-                .with(Sort.by(Sort.Direction.DESC, "criadoEm"))
-                .limit(10);
-
-        return mongoTemplate.find(query, Venda.class);
-    }
 
     public Page<Venda> findByPriceRange(Double min, Double max, Pageable pageable) {
         Criteria criteria = Criteria.where("valor").gt(min).lt(max);
@@ -78,5 +68,31 @@ public class VendaRepositoryTemplate {
                 () -> mongoTemplate.count(Query.of(query).limit(-1).skip(-1), Venda.class)
         );
     }
+
+    public List<Venda> searchCustomSales(String status, Double valor) {
+        Criteria criteria = Criteria.where("status").eq(status)
+                .and("valor").gt(valor);
+
+        Query query = new Query(criteria)
+                .with(Sort.by(Sort.Direction.DESC, "criadoEm"))
+                .limit(10);
+
+        return mongoTemplate.find(query, Venda.class);
+    }
+
+    // =========================== CRUD OPERATIONS ==============================
+
+    //Nenhum ganho extra ou a menos ao trazer corpo completo
+    public Venda insert(Venda venda) {
+        return mongoTemplate.insert(venda);
+    }
+
+    // ==========================================================================
+
+
+    //Espaco para uso de Aggregation para usar $match, $group, $project, etc.
+
+
+
 
 }

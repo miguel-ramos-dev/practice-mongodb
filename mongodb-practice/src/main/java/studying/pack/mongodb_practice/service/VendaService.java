@@ -45,4 +45,9 @@ public class VendaService {
         return vendaTemplate.findByPriceRange(min, max, pageable);
     }
 
+    // CRUD OPERATIONS
+    public Venda insert(Venda venda) {
+        return vendaTemplate.insert(venda);
+    }
+
 }
