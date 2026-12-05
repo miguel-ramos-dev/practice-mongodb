@@ -1,14 +1,19 @@
 package studying.pack.mongodb_practice.controller;
 
+import org.apache.coyote.Response;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Slice;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import studying.pack.mongodb_practice.controller.dto.VendaResponseDto;
 import studying.pack.mongodb_practice.controller.mapper.VendaMapper;
 import studying.pack.mongodb_practice.service.VendaService;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/v1/vendas")
@@ -27,6 +32,14 @@ public class VendaController {
         Page<VendaResponseDto> listVendas = vendaService.findAll(pageable)
                 .map(vendaMapper::toResponse);
         return ResponseEntity.ok(listVendas);
+    }
+
+    @GetMapping("/{status}")
+    public ResponseEntity<Slice<VendaResponseDto>> findByStatus(@PathVariable String status, Pageable pageable) {
+        return ResponseEntity.ok(
+                vendaService.findByStatus(status, pageable)
+                        .map(vendaMapper::toResponse)
+        );
     }
 
 }
