@@ -5,12 +5,11 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Slice;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+import studying.pack.mongodb_practice.controller.dto.VendaRequestDto;
 import studying.pack.mongodb_practice.controller.dto.VendaResponseDto;
 import studying.pack.mongodb_practice.controller.mapper.VendaMapper;
+import studying.pack.mongodb_practice.domain.Venda;
 import studying.pack.mongodb_practice.service.VendaService;
 
 import java.util.List;
@@ -39,6 +38,13 @@ public class VendaController {
         return ResponseEntity.ok(
                 vendaService.findByStatus(status, pageable)
                         .map(vendaMapper::toResponse)
+        );
+    }
+
+    @GetMapping("/customSearch")
+    public ResponseEntity<List<VendaResponseDto>> findByCustomParameters(@RequestParam String status, @RequestParam Double valor) {
+        return ResponseEntity.ok(
+                vendaMapper.toResponse(vendaService.findByCustomParameters(status, valor))
         );
     }
 
