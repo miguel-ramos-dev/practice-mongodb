@@ -49,5 +49,8 @@ public class VendaService {
     public Venda insert(Venda venda) {
         return vendaTemplate.insert(venda);
     }
+    public Venda incrementAndGet(String id) {
+        return vendaTemplate.incrementAndGetVisualizations(id);
+    }
 
 }

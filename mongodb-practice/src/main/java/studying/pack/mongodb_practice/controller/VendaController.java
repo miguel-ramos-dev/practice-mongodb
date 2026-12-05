@@ -62,4 +62,9 @@ public class VendaController {
         return ResponseEntity.ok(vendaMapper.toResponse(vendaService.insert(venda)));
     }
 
+    @GetMapping("/visualizations/{id}")
+    public ResponseEntity<VendaResponseDto> incrementAndGetVisualizations(@PathVariable String id) {
+        return ResponseEntity.ok(vendaMapper.toResponse(vendaService.incrementAndGet(id)));
+    }
+
 }

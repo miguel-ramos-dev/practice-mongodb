@@ -3,14 +3,21 @@ package studying.pack.mongodb_practice.repository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
+import org.springframework.data.mongodb.core.FindAndModifyOptions;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
+import org.springframework.data.mongodb.core.query.Update;
 import org.springframework.data.support.PageableExecutionUtils;
 import org.springframework.stereotype.Repository;
 import studying.pack.mongodb_practice.domain.Venda;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
+import java.util.Map;
 
 @Repository
 /*
@@ -85,6 +92,37 @@ public class VendaRepositoryTemplate {
     //Nenhum ganho extra ou a menos ao trazer corpo completo
     public Venda insert(Venda venda) {
         return mongoTemplate.insert(venda);
+    }
+    //.save() se passar id e existir retorna chave duplicada, tomar cuidado que ele sobrescreve tudo que for passado e que nao for passado.
+
+    public void incrementVisualizations(String id) {
+        Query query = new Query(Criteria.where("_id").eq(id));
+
+        Update update = new Update()
+                .inc("visualizacoes", 1);
+                //.set -> setar um campo ou criar novo
+                //.push("campo", "valor") para adicionar novo campo num array dentro do documento
+                //.unset("campo") para remover um campo
+
+        mongoTemplate.updateFirst(query, update, Void.class);
+    }
+
+    public Venda incrementAndGetVisualizations(String id) {
+        Query query = new Query(Criteria.where("_id").eq(id));
+
+        List<LocalDateTime> historico = new ArrayList<>();
+        historico.add(LocalDateTime.now());
+
+        Update update = new Update()
+                .inc("visualizacoes", 1)
+                .push("historico", historico); //Se nao existe, cria, se ja tem, incrementa
+
+        return mongoTemplate.findAndModify(
+                query,
+                update,
+                FindAndModifyOptions.options().returnNew(true), //devolve o atualizado
+                Venda.class
+        );
     }
 
     // ==========================================================================
