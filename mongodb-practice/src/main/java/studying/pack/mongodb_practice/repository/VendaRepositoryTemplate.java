@@ -1,5 +1,6 @@
 package studying.pack.mongodb_practice.repository;
 
+import com.mongodb.client.MongoClient;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
@@ -10,14 +11,13 @@ import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.data.mongodb.core.query.Update;
 import org.springframework.data.support.PageableExecutionUtils;
 import org.springframework.stereotype.Repository;
+import studying.pack.mongodb_practice.domain.HistoricoVenda;
 import studying.pack.mongodb_practice.domain.Venda;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import java.util.Map;
 
 @Repository
 /*
@@ -26,9 +26,11 @@ import java.util.Map;
 public class VendaRepositoryTemplate {
 
     private final MongoTemplate mongoTemplate;
+    private final MongoClient mongo;
 
-    public VendaRepositoryTemplate(MongoTemplate mongoTemplate) {
+    public VendaRepositoryTemplate(MongoTemplate mongoTemplate, MongoClient mongo) {
         this.mongoTemplate = mongoTemplate;
+        this.mongo = mongo;
     }
 
     /*
@@ -123,6 +125,12 @@ public class VendaRepositoryTemplate {
                 FindAndModifyOptions.options().returnNew(true), //devolve o atualizado
                 Venda.class
         );
+    }
+
+    public Venda update(String id, Venda venda) {
+        //Caso possuindo id na URL
+        venda.setId(id);
+        return mongoTemplate.save(venda);
     }
 
     // ==========================================================================

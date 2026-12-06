@@ -67,4 +67,10 @@ public class VendaController {
         return ResponseEntity.ok(vendaMapper.toResponse(vendaService.incrementAndGet(id)));
     }
 
+    @PutMapping("/{id}")
+    public ResponseEntity<VendaResponseDto> update(@PathVariable String id, @RequestBody VendaRequestDto vendaRequest) {
+        Venda venda = vendaMapper.toEntity(vendaRequest);
+        return ResponseEntity.ok(vendaMapper.toResponse(vendaService.update(id, venda)));
+    }
+
 }

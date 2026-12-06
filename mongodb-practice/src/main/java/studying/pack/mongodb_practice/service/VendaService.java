@@ -53,4 +53,8 @@ public class VendaService {
         return vendaTemplate.incrementAndGetVisualizations(id);
     }
 
+    public Venda update(String id, Venda venda) {
+        return vendaTemplate.update(id, venda);
+    }
+
 }
