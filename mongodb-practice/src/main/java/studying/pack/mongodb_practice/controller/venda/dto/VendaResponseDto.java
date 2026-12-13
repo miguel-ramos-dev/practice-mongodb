@@ -1,4 +1,4 @@
-package studying.pack.mongodb_practice.controller.dto;
+package studying.pack.mongodb_practice.controller.venda.dto;
 
 import java.time.LocalDateTime;
 import java.util.Date;

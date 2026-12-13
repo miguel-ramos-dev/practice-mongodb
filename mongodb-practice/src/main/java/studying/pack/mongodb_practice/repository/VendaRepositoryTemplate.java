@@ -11,12 +11,10 @@ import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.data.mongodb.core.query.Update;
 import org.springframework.data.support.PageableExecutionUtils;
 import org.springframework.stereotype.Repository;
-import studying.pack.mongodb_practice.domain.HistoricoVenda;
 import studying.pack.mongodb_practice.domain.Venda;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 
 @Repository
@@ -26,11 +24,9 @@ import java.util.List;
 public class VendaRepositoryTemplate {
 
     private final MongoTemplate mongoTemplate;
-    private final MongoClient mongo;
 
-    public VendaRepositoryTemplate(MongoTemplate mongoTemplate, MongoClient mongo) {
+    public VendaRepositoryTemplate(MongoTemplate mongoTemplate) {
         this.mongoTemplate = mongoTemplate;
-        this.mongo = mongo;
     }
 
     /*

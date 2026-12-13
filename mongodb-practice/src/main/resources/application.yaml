@@ -5,3 +5,9 @@ spring:
   mongodb:
     uri: mongodb://localhost:27017/training_mongo
 
+  cloud:
+    openfeign:
+      api-urls:
+        via-cep: "http://viacep.com.br/ws/01001000/json/"
+        poke-api: "https://pokeapi.co/api/v2/pokemon/952"
+

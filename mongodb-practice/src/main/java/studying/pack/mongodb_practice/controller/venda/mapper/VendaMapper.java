@@ -1,9 +1,9 @@
-package studying.pack.mongodb_practice.controller.mapper;
+package studying.pack.mongodb_practice.controller.venda.mapper;
 
 
 import org.mapstruct.Mapper;
-import studying.pack.mongodb_practice.controller.dto.VendaRequestDto;
-import studying.pack.mongodb_practice.controller.dto.VendaResponseDto;
+import studying.pack.mongodb_practice.controller.venda.dto.VendaRequestDto;
+import studying.pack.mongodb_practice.controller.venda.dto.VendaResponseDto;
 import studying.pack.mongodb_practice.domain.Venda;
 
 import java.util.List;

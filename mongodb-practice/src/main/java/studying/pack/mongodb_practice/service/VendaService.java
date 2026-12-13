@@ -3,10 +3,8 @@ package studying.pack.mongodb_practice.service;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Slice;
-import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import studying.pack.mongodb_practice.domain.Venda;
-
 import studying.pack.mongodb_practice.repository.VendaRepository;
 import studying.pack.mongodb_practice.repository.VendaRepositoryTemplate;
 

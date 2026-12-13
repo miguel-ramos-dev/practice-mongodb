@@ -1,14 +1,13 @@
-package studying.pack.mongodb_practice.controller;
+package studying.pack.mongodb_practice.controller.venda;
 
-import org.apache.coyote.Response;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Slice;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import studying.pack.mongodb_practice.controller.dto.VendaRequestDto;
-import studying.pack.mongodb_practice.controller.dto.VendaResponseDto;
-import studying.pack.mongodb_practice.controller.mapper.VendaMapper;
+import studying.pack.mongodb_practice.controller.venda.dto.VendaRequestDto;
+import studying.pack.mongodb_practice.controller.venda.dto.VendaResponseDto;
+import studying.pack.mongodb_practice.controller.venda.mapper.VendaMapper;
 import studying.pack.mongodb_practice.domain.Venda;
 import studying.pack.mongodb_practice.service.VendaService;
 
