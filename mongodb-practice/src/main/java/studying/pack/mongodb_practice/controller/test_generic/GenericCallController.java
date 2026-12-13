@@ -10,6 +10,9 @@ package studying.pack.mongodb_practice.controller.test_generic;
  */
 
 import lombok.AllArgsConstructor;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.slf4j.MDC;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import studying.pack.mongodb_practice.service.generic.GenericService;
@@ -21,12 +24,16 @@ public class GenericCallController {
 
     private final GenericService genericService;
 
-    /*
-        Primeira forma.
-     */
+    private static final Logger log = LoggerFactory.getLogger(GenericCallController.class);
+
     @GetMapping
-    public ResponseEntity<?> callGenericApi(@RequestParam String apiPropertie) {
-        return ResponseEntity.ok(genericService.callApiGeneric(apiPropertie));
+    public ResponseEntity<?> callGenericApi(@RequestParam String apiPropertie, @RequestParam String protocoloTeste) {
+        MDC.put("codProtocolo", protocoloTeste); //Simulando um traceId da vida ai
+        Object resultApi = genericService.callApiGeneric(apiPropertie);
+
+        MDC.clear(); //Limpando, para casos de por algum motivo na requisicao nao der um .put para sobrescrever e baguncar logs.
+        return ResponseEntity.ok(resultApi);
+
     }
 
 

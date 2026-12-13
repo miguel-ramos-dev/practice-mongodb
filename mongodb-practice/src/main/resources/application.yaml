@@ -11,3 +11,8 @@ spring:
         via-cep: "http://viacep.com.br/ws/01001000/json/"
         poke-api: "https://pokeapi.co/api/v2/pokemon/952"
 
+# Precisa disso pro SLF4J exibir as etiquetas colocadas.
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd'T'HH:mm:ss.SSSXXX} %5p ${PID:- } --- [${spring.application.name:}] [%t] %logger{36} [%X] : %msg%n"
+

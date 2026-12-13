@@ -1,5 +1,7 @@
 package studying.pack.mongodb_practice.controller.venda;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Slice;
@@ -10,12 +12,16 @@ import studying.pack.mongodb_practice.controller.venda.dto.VendaResponseDto;
 import studying.pack.mongodb_practice.controller.venda.mapper.VendaMapper;
 import studying.pack.mongodb_practice.domain.Venda;
 import studying.pack.mongodb_practice.service.VendaService;
+import studying.pack.mongodb_practice.service.generic.GenericService;
 
 import java.util.List;
 
 @RestController
 @RequestMapping("/api/v1/vendas")
 public class VendaController {
+
+    private static final Logger log = LoggerFactory.getLogger(VendaController.class);
+
 
     private final VendaService vendaService;
     private final VendaMapper vendaMapper;
